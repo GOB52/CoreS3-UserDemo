@@ -1,7 +1,9 @@
 ## M5CoreS3 & M5CoreS3SE User Demo
 
-You may encounter the "cam_task canary ..." error, please consider replacing the
-libesp32-camera.a(under pio package folder) to lib/libesp32-camera.a
+The build links `lib/libesp32-camera.a` (set in `platformio.ini`) instead of the
+`libesp32-camera.a` bundled with the framework, whose `cam_task` stack (2 KB) can
+overflow and cause the "Stack canary watchpoint triggered (cam_task)" crash.
+The pio package folder no longer needs to be modified.
 
 ### How to change board
 
